@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Galeri Gambar</title></head>
+<body>
+<h1>Galeri Gambar</h1>
+<a href="/create">Tambah Gambar</a>
+<hr>
+<table border="1">
+    <tr><th>Gambar</th><th>Nama</th><th>Tanggal</th><th>Aksi</th></tr>
+    {{range .}}
+    <tr>
+        <td><img src="/public/{{.Image}}" width="100"></td>
+        <td>{{.Name}}</td>
+        <td>{{.Date}}</td>
+        <td>
+            <a href="/edit?id={{.ID}}">Edit</a> |
+            <a href="/delete?id={{.ID}}" onclick="return confirm('Yakin?')">Hapus</a>
+        </td>
+    </tr>
+    {{end}}
+</table>
+</body>
+</html>
+	

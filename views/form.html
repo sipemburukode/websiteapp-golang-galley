@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Form Galeri</title></head>
+<body>
+<h1>{{if .ID}}Edit{{else}}Tambah{{end}} Gambar</h1>
+<form action="{{if .ID}}/update{{else}}/store{{end}}" method="post" enctype="multipart/form-data">
+    {{if .ID}}<input type="hidden" name="id" value="{{.ID}}">{{end}}
+    <p>Nama: <input type="text" name="name" value="{{.Name}}" required></p>
+    <p>Deskripsi: <textarea name="description">{{.Description}}</textarea></p>
+    <p>Tanggal: <input type="date" name="date" value="{{.Date}}" required></p>
+    <p>Gambar: <input type="file" name="image" {{if not .ID}}required{{end}}></p>
+    {{if .Image}}<img src="/public/{{.Image}}" width="100">{{end}}
+    <p><button type="submit">Simpan</button></p>
+</form>
+</body>
+</html>
